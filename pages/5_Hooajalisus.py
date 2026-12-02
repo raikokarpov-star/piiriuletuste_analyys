@@ -13,7 +13,12 @@ st.caption(
     "2021–2025 täisaastate hooajaline muster"
 )
 
+if "andmed_df" not in st.session_state:
+    st.warning("Andmed pole veel laaditud. Palun ava esmalt Ülevaate leht.")
+    st.stop()
+
 df = st.session_state["andmed_df"]
+
 KUUD = {
     1: "Jaan", 2: "Veebr", 3: "Märts", 4: "Apr", 5: "Mai", 6: "Juuni",
     7: "Juuli", 8: "Aug", 9: "Sept", 10: "Okt", 11: "Nov", 12: "Dets",
