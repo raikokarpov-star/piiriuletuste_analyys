@@ -1511,13 +1511,70 @@ if osaline_vordlusperioodis:
                     uus, vana
                 )
 
-        st.info(
+        # Dünaamiline kasvuvõrdluste infotekst
+        kuude_nimed = {
+            1: "jaanuar",
+            2: "veebruar",
+            3: "märts",
+            4: "aprill",
+            5: "mai",
+            6: "juuni",
+            7: "juuli",
+            8: "august",
+            9: "september",
+            10: "oktoober",
+            11: "november",
+            12: "detsember",
+        }
+
+        def kuude_tekst(kuud):
+            kuud = sorted(set(kuud))
+
+            if not kuud:
+                return "võrreldavad täielikud kuud puuduvad"
+
+            if len(kuud) == 1:
+                return kuude_nimed[kuud[0]]
+
+            if kuud == list(range(kuud[0], kuud[-1] + 1)):
+                return (
+                    f"{kuude_nimed[kuud[0]]}–"
+                    f"{kuude_nimed[kuud[-1]]}"
+                )
+
+            return ", ".join(kuude_nimed[k] for k in kuud)
+
+        info_osad = [
             "Kasvuvõrdlustes kasutatakse ainult mõlemas "
-            "võrreldavas aastas täielikke kuid. "
-            "2026. aasta osalist novembrit ja puuduvat "
-            "detsembrit kasvunäitajatesse ei arvestata. "
+            "võrreldavas aastas täielikke kuid."
+        ]
+
+        if esimene < viimane:
+            cagr_kuud = uhised_taiskuud(esimene, viimane)
+
+            info_osad.append(
+                f"CAGR ({esimene}–{viimane}): "
+                f"{kuude_tekst(cagr_kuud)} "
+                f"({len(cagr_kuud)} kuud)."
+            )
+
+        info_yoy_kuud = uhised_taiskuud(
+            viimane - 1, viimane
+        )
+
+        info_osad.append(
+            f"YoY ({viimane - 1}–{viimane}): "
+            f"{kuude_tekst(info_yoy_kuud)} "
+            f"({len(info_yoy_kuud)} kuud)."
+        )
+
+        info_osad.append(
+            "Mittetäielikke ja puuduvaid kuid "
+            "kasvunäitajatesse ei arvestata. "
             "Kogumahud ja graafikud jäävad muutmata."
         )
+
+        st.info(" ".join(info_osad))
 
 
 
