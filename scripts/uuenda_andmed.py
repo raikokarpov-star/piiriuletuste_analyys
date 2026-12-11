@@ -50,7 +50,18 @@ def lae_csv(info, aasta):
     )
 
     try:
-        df = pd.read_csv(url, sep=None, engine="python")
+        print(f"Laen andmeid: {url}", flush=True)
+
+        df = pd.read_csv(
+            url,
+            sep=None,
+            engine="python",
+            storage_options={
+                "User-Agent": "Mozilla/5.0",
+                "Accept": "text/csv, */*"
+            }
+        )
+
     except HTTPError as e:
         if e.code == 404 and aasta > ALGUSAASTA:
             print(f"{aasta}: CSV pole veel avaldatud")
